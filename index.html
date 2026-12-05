@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cold Email Checker</title>
+  <meta name="description" content="Paste a cold email and get instant feedback on spam-trigger words, length, sentence length, links, shouting and unfilled personalisation tokens.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Cold Email Checker</h1>
+    <p>Paste a cold email and see what might sink it before you hit send. Everything runs in your browser.</p>
+  </header>
+
+  <main class="layout">
+    <form id="email-form" class="panel" novalidate>
+      <section aria-labelledby="email-heading">
+        <h2 id="email-heading">Your email</h2>
+        <label class="field">
+          <span>Subject line <small id="subject-count" class="counter"></small></span>
+          <input id="subject" type="text" maxlength="300" autocomplete="off" spellcheck="true">
+        </label>
+        <label class="field body-field">
+          <span>Body</span>
+          <textarea id="body" rows="16" spellcheck="true"></textarea>
+        </label>
+      </section>
+
+      <section aria-labelledby="words-heading">
+        <div class="section-head">
+          <h2 id="words-heading">Spam-trigger words</h2>
+          <button type="button" class="btn btn-ghost btn-small" id="restore-words">Restore default list</button>
+        </div>
+        <label class="field">
+          <span>One word or phrase per line <small id="words-count"></small></span>
+          <textarea id="spam-words" rows="6" spellcheck="false"></textarea>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="clear">Clear email</button>
+        <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+      </div>
+    </form>
+
+    <aside class="panel results" aria-live="polite">
+      <p id="error" class="error" hidden></p>
+      <div id="output">
+        <section>
+          <h2>Score</h2>
+          <div class="score">
+            <strong id="score" class="score-value"></strong>
+            <span id="grade" class="grade"></span>
+          </div>
+          <dl id="stats" class="stats"></dl>
+        </section>
+        <section>
+          <h2>Issues</h2>
+          <ul id="issues" class="issues"></ul>
+          <p id="no-issues" class="none" hidden>Nothing flagged. Read it once more out loud, then send it.</p>
+          <button type="button" class="btn" id="copy">Copy report</button>
+          <p id="copy-status" class="muted" role="status"></p>
+        </section>
+      </div>
+    </aside>
+
+    <section class="panel preview-panel" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Highlighted email</h2>
+      <p class="legend">
+        <span><mark class="m-spam">spam word</mark></span>
+        <span><mark class="m-caps">ALL CAPS</mark></span>
+        <span><mark class="m-placeholder">{unfilled}</mark></span>
+      </p>
+      <div class="mail-mock">
+        <p class="mail-subject" id="preview-subject"></p>
+        <div class="mail-body" id="preview-body"></div>
+      </div>
+      <div id="long-wrap" hidden>
+        <h3>Sentences over <span id="long-limit"></span> words</h3>
+        <ol id="long-list" class="long-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="checker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
