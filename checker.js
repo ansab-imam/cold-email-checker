@@ -165,10 +165,18 @@
     return { links, images: imageTags.length + imageUrls.length, placeholders, spam, caps, exclamations, plain };
   }
 
+  // A full stop after these does not end a sentence ("e.g. agencies", "Dr. Carter").
+  const ABBREVIATION_END_RE = /(?:^|[\s("'‘“])(?:e\.g|i\.e|cf|vs|approx|mr|mrs|ms|dr|prof)\.$/i;
+
   function splitSentences(plain) {
     const out = [];
     for (const line of plain.split(/\n+/)) {
+      const parts = [];
       for (const part of line.split(/(?<=[.!?…])\s+/)) {
+        if (parts.length && ABBREVIATION_END_RE.test(parts[parts.length - 1])) parts[parts.length - 1] += ` ${part}`;
+        else parts.push(part);
+      }
+      for (const part of parts) {
         const s = part.trim();
         const words = countWords(s);
         if (words) out.push({ text: s, words });

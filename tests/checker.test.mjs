@@ -173,6 +173,25 @@ test('sentences split on punctuation and line breaks; over 25 words is flagged',
   assert.equal(exactly25.body.longSentences.length, 0);
 });
 
+test('abbreviations such as e.g. and Dr. do not end a sentence', () => {
+  const body = 'Hi Sam, we work with design studios in London, e.g. agencies with ten to forty people, and help them clean their lead lists so that sales reps spend the week talking to buyers.';
+  const r = analyze({ subject: 'Lead lists at Northwind Studio', body });
+  assert.deepEqual(r.body.sentences.map((s) => s.words), [34]);
+  assert.equal(r.body.longSentences.length, 1);
+  assert.ok(ids(r).includes('long-sentences'));
+
+  const names = analyze({ subject: 'Hello there team', body: 'I met Dr. Sam Carter and Ms. Lee at the expo (i.e. the Leeds one). He said hi. E.g. this. Prices vs. value.' });
+  assert.deepEqual(names.body.sentences.map((s) => s.text), [
+    'I met Dr. Sam Carter and Ms. Lee at the expo (i.e. the Leeds one).',
+    'He said hi.',
+    'E.g. this.',
+    'Prices vs. value.',
+  ]);
+  // Words that merely end in the same letters still end a sentence.
+  const lookalike = analyze({ subject: 'Hello there team', body: 'Call the hydr. Then the dr. Done.' });
+  assert.deepEqual(lookalike.body.sentences.map((s) => s.text), ['Call the hydr.', 'Then the dr. Done.']);
+});
+
 test('maxSentenceWords option changes the limit', () => {
   const r = analyze({ subject: 'Hello there team', body: `${filler(12)}.` }, { maxSentenceWords: 10 });
   assert.equal(r.body.longSentences.length, 1);

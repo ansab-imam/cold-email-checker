@@ -11,7 +11,7 @@ A small, dependency-free web app that reviews a cold email before you send it. P
 - Spam-trigger words and phrases highlighted in a preview of the email, matched as whole words and case-insensitively
 - Curated, editable spam word list (one phrase per line), with a button to restore the default list
 - Word count, reading time (200 words per minute), sentence count and average sentence length
-- Flags sentences over 25 words and lists them so you can split them up
+- Flags sentences over 25 words and lists them so you can split them up (abbreviations such as "e.g.", "i.e.", "vs." and "Dr." do not end a sentence)
 - Counts links and images (HTML `<img>` tags, Markdown images and image URLs), flags more than 2 links or any image
 - Flags exclamation marks (any in the subject, more than one in the body) and ALL CAPS words, ignoring common acronyms like CEO, ROI and SEO
 - Subject line length check: flags over 60 or under 15 characters
@@ -83,7 +83,7 @@ Requires Node.js 20 or newer. There are no dependencies to install.
 npm test
 ```
 
-Tests use Node's built-in `node:test` runner and cover the sample email end to end, a clean email scoring 100, whole-word and phrase matching of spam words (including hyphen, apostrophe and case variants), ignoring words inside links, custom word lists, subject length limits and Unicode characters, ALL CAPS detection with the acronym allowlist, every placeholder format (and not mistaking percentages or Markdown links for placeholders), link and image counting, sentence splitting and the long-sentence limit, exclamation marks, word count limits, reading time, empty input, the score floor at zero, Windows line endings, the highlighting segments, the copied report, and rejection of invalid input and options.
+Tests use Node's built-in `node:test` runner and cover the sample email end to end, a clean email scoring 100, whole-word and phrase matching of spam words (including hyphen, apostrophe and case variants), ignoring words inside links, custom word lists, subject length limits and Unicode characters, ALL CAPS detection with the acronym allowlist, every placeholder format (and not mistaking percentages or Markdown links for placeholders), link and image counting, sentence splitting (including abbreviations like "e.g." and "Dr." that do not end a sentence) and the long-sentence limit, exclamation marks, word count limits, reading time, empty input, the score floor at zero, Windows line endings, the highlighting segments, the copied report, and rejection of invalid input and options.
 
 ## Project structure
 
